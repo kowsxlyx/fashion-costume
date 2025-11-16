@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion Costume</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">Fashion Costume</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Design Your Dream Look</h1>
+      <p>Step into elegance with our custom-made costumes designed just for you.</p>
+      <a href="#book" class="btn">Book Now</a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <img src="image5.webp" alt="About Fashion Costume">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>At <b>Fashion Costume</b>, we bring your imagination to life. Whether it’s a wedding, stage event, or party, our designers craft unique and beautiful costumes that reflect your personality and charm.</p>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <h2>Our Creations</h2>
+    <div class="gallery-grid">
+      <img src="image2.jpg" alt="Gallery Image 1">
+      <img src="image3.jpg" alt="Gallery Image 2">
+      <img src="image4.jpg" alt="Gallery Image 3">
+      <img src="image1.webp" alt="Gallery Image 4">
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <h2>Book Your Appointment</h2>
+    <form id="bookingForm">
+      <label>Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label>Phone:</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+      <label>Costume Type:</label>
+      <select id="costume" required>
+        <option value="">--Select--</option>
+        <option>Wedding Dress</option>
+        <option>Traditional Wear</option>
+        <option>Stage Costume</option>
+        <option>Custom Outfit</option>
+      </select>
+
+      <label>Appointment Date:</label>
+      <input type="date" id="date" required>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+  </section>
+
+  <footer id="contact">
+    <p>📍 123 Fashion Street, Paris | 📞 +91 98765 43210 | ✉️ contact@fashioncostume.com</p>
+    <p>© 2025 Fashion Costume. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth scrolling for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Form validation
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        alert("Please fill all the required fields!");
+        return;
+      }
+
+      alert("Thank you " + name + "! Your booking has been received. We'll contact you soon.");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
